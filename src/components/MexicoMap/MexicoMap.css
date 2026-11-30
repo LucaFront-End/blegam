@@ -22,6 +22,10 @@
   background: #0a0f1a;
 }
 
+.mh-map-container .mh-osm-dark-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(35%);
+}
+
 /* ─── Leaflet Popup ─── */
 .lm-popup {
   font-family: var(--font-heading);
@@ -131,6 +135,14 @@
   color: rgba(255, 255, 255, 0.3);
   font-family: var(--font-mono);
   letter-spacing: 0.03em;
+}
+
+.mh-map-attr {
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ═══════════════════════════════════════════════════
@@ -565,7 +577,8 @@
     padding: 8px 14px;
   }
 
-  .mh-info-hint {
+  .mh-info-hint,
+  .mh-map-attr {
     display: none;
   }
 }

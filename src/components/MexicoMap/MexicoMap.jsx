@@ -1,8 +1,8 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { projectsDetailed, mexicoPresence } from '../../data/content';
+import { projectsDetailed } from '../../data/content';
 import { MapPin, X, Calendar, ChevronRight, ChevronLeft } from 'lucide-react';
 import './MexicoMap.css';
 
@@ -68,6 +68,9 @@ export default function MexicoMap() {
   const [activeRegion, setActiveRegion] = useState('Todos');
   const [selectedProject, setSelectedProject] = useState(null);
   const [carouselIdx, setCarouselIdx] = useState(0);
+  const [useOsmFallback, setUseOsmFallback] = useState(false);
+  const tileErrorCount = useRef(0);
+  const cartoApiKey = import.meta.env.VITE_CARTO_API_KEY;
 
   const filtered = useMemo(() => {
     if (activeRegion === 'Todos') return projectsDetailed;
@@ -83,10 +86,17 @@ export default function MexicoMap() {
 
   const projectImages = activeProject?.images || (activeProject ? [activeProject.image] : []);
 
-  // Reset carousel when project changes
-  useEffect(() => {
+  const handleSelectProject = (title) => {
+    setSelectedProject((prev) => (prev === title ? null : title));
     setCarouselIdx(0);
-  }, [selectedProject]);
+  };
+
+  const handleTileError = () => {
+    tileErrorCount.current += 1;
+    if (tileErrorCount.current >= 4) {
+      setUseOsmFallback(true);
+    }
+  };
 
   return (
     <section className="map-hero-section">
@@ -100,7 +110,35 @@ export default function MexicoMap() {
           scrollWheelZoom={false}
           attributionControl={false}
         >
-          <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+          {useOsmFallback ? (
+            <TileLayer
+              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              maxZoom={19}
+              className="mh-osm-dark-tiles"
+            />
+          ) : cartoApiKey ? (
+            <TileLayer
+              url={`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}`}
+              maxZoom={20}
+              eventHandlers={{ tileerror: handleTileError }}
+            />
+          ) : (
+            <>
+              <TileLayer
+                url="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+                maxNativeZoom={16}
+                maxZoom={18}
+                zIndex={1}
+                eventHandlers={{ tileerror: handleTileError }}
+              />
+              <TileLayer
+                url="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+                maxNativeZoom={16}
+                maxZoom={18}
+                zIndex={2}
+              />
+            </>
+          )}
           <MapController activeRegion={activeRegion} selectedProject={selectedProject} />
 
           {filtered.map((project) => {
@@ -114,7 +152,7 @@ export default function MexicoMap() {
                 position={geo.coords}
                 icon={createIcon(isSelected)}
                 eventHandlers={{
-                  click: () => setSelectedProject(isSelected ? null : project.title),
+                  click: () => handleSelectProject(project.title),
                 }}
               >
                 <Popup>
@@ -135,7 +173,7 @@ export default function MexicoMap() {
               <button
                 key={r}
                 className={`mh-filter ${activeRegion === r ? 'active' : ''}`}
-                onClick={() => { setActiveRegion(r); setSelectedProject(null); }}
+                onClick={() => { setActiveRegion(r); setSelectedProject(null); setCarouselIdx(0); }}
               >
                 {r}
               </button>
@@ -150,6 +188,7 @@ export default function MexicoMap() {
             <span><strong>{filtered.length}</strong> proyectos · {activeRegion === 'Todos' ? 'Todo México' : activeRegion}</span>
           </div>
           <div className="mh-info-hint">Click en un pin para ver detalles</div>
+          <span className="mh-map-attr">{useOsmFallback ? '© OpenStreetMap' : cartoApiKey ? '© CARTO · OSM' : '© Esri · OSM'}</span>
         </div>
 
         {/* RIGHT SIDEBAR: Project cards */}
@@ -161,12 +200,11 @@ export default function MexicoMap() {
           <div className="mh-sidebar-list">
             {filtered.map((project) => {
               const isSelected = selectedProject === project.title;
-              const geo = projectGeo[project.title];
               return (
                 <div
                   key={project.title}
                   className={`mh-sidebar-card ${isSelected ? 'active' : ''}`}
-                  onClick={() => setSelectedProject(isSelected ? null : project.title)}
+                  onClick={() => handleSelectProject(project.title)}
                 >
                   <div className="mh-sc-thumb">
                     <img src={project.image} alt={project.title} loading="lazy" />
@@ -188,7 +226,7 @@ export default function MexicoMap() {
         {/* SELECTED PROJECT DETAIL PANEL (overlay on map) */}
         {activeProject && (
           <div className="mh-detail-panel" key={activeProject.title}>
-            <button className="mh-detail-close" onClick={() => setSelectedProject(null)}>
+            <button className="mh-detail-close" onClick={() => { setSelectedProject(null); setCarouselIdx(0); }}>
               <X size={18} />
             </button>
 
