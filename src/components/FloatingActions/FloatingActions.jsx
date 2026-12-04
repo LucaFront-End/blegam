@@ -87,6 +87,8 @@ export default function FloatingActions() {
     whatsappUrl = `https://api.whatsapp.com/send?phone=525541692770&text=${encodeURIComponent('Hola, quisiera más información de Control de acceso.')}`;
   } else if (location.pathname.includes('/salas-de-oralidad')) {
     whatsappUrl = `https://api.whatsapp.com/send?phone=525541692770&text=${encodeURIComponent('Hola, quisiera más información de Salas de Juicios Orales.')}`;
+  } else if (location.pathname.includes('/masod')) {
+    whatsappUrl = `https://api.whatsapp.com/send?phone=525541692770&text=${encodeURIComponent('Hola, quisiera solicitar una demo del software MASOD® 3.0 para Salas de Juicios Orales.')}`;
   }
 
   return (

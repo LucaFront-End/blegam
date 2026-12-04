@@ -8,6 +8,7 @@ const STATIC_PAGES = [
   { loc: '/nosotros',           priority: '0.8', changefreq: 'monthly' },
   { loc: '/servicios',          priority: '0.8', changefreq: 'monthly' },
   { loc: '/salas-de-oralidad',  priority: '0.9', changefreq: 'monthly' },
+  { loc: '/masod',              priority: '0.9', changefreq: 'monthly' },
   { loc: '/proyectos',          priority: '0.8', changefreq: 'weekly' },
   { loc: '/contacto',           priority: '0.8', changefreq: 'monthly' },
   { loc: '/aviso-de-privacidad', priority: '0.5', changefreq: 'monthly' },

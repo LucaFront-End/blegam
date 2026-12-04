@@ -135,8 +135,25 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* ─── Responsive Nav Fit ─── */
+@media (max-width: 1220px) {
+  .navbar-links {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .nav-cta {
+    margin-left: 8px;
+    padding: 9px 18px;
+  }
+}
+
 /* ─── Mobile ─── */
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .navbar-toggle {
     display: flex;
   }

@@ -1,0 +1,1252 @@
+/* ═══════════════════════════════════════════════════
+   MASOD® 3.0 — Minimalist Editorial & Sticky Scroll
+   Brand Manual: #ffffff / #f8f9fa / #111827 / #12D4C9
+   Note: Never use overflow:hidden on sticky ancestors
+   ═══════════════════════════════════════════════════ */
+
+.page-masod {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+/* ─── 1. HERO + PERSPECTIVE STAGE ─── */
+.masod-hero {
+  position: relative;
+  padding: calc(var(--nav-height) + 72px) 0 110px;
+  background: var(--bg-void);
+  overflow-x: clip;
+}
+
+.masod-hero-glow {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 520px;
+  background: radial-gradient(ellipse at center, rgba(18, 212, 201, 0.11) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.masod-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(17, 24, 39, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 85%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.masod-hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.masod-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.masod-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(18, 212, 201, 0.2);
+  animation: masod-pulse 2s ease-in-out infinite;
+}
+
+@keyframes masod-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(18, 212, 201, 0.25); }
+  50% { box-shadow: 0 0 0 7px rgba(18, 212, 201, 0); }
+}
+
+.masod-hero-title {
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.038em;
+  color: var(--text-primary);
+  max-width: 980px;
+  margin: 0 auto 24px;
+}
+
+.masod-hero-subtitle {
+  font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.masod-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 68px;
+}
+
+/* Scroll-linked 3D Browser Stage */
+.masod-stage-perspective {
+  max-width: 1080px;
+  margin: 0 auto 72px;
+}
+
+.masod-browser-frame {
+  background: #070d19;
+  border-radius: 20px;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  box-shadow:
+    0 40px 100px -24px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(18, 212, 201, 0.18);
+  overflow: hidden;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+.masod-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  background: #0b1324;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mb-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.mb-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mb-url {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(248, 250, 252, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mb-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  padding: 4px 10px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+.mb-rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: masod-blink 1.2s infinite;
+}
+
+@keyframes masod-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.masod-browser-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050a14;
+  overflow: hidden;
+}
+
+.mb-live-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) brightness(0.76);
+}
+
+.mb-live-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 20, 0.92) 0%,
+    rgba(6, 11, 20, 0.18) 45%,
+    rgba(6, 11, 20, 0.36) 100%
+  );
+}
+
+.mb-watermark {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(7, 13, 25, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(18, 212, 201, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: rgba(248, 250, 252, 0.88);
+}
+
+.mb-watermark svg {
+  color: var(--accent-primary);
+}
+
+.mb-pip-strip {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mb-pip {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(7, 13, 25, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.mb-pip.active {
+  color: #12D4C9;
+  border-color: rgba(18, 212, 201, 0.55);
+}
+
+.mb-bottom-hud {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+}
+
+.mb-hud-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mb-hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.mb-hud-sub {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.mb-spectrum {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 36px;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.mb-spectrum-bar {
+  flex: 1;
+  background: linear-gradient(to top, var(--accent-secondary), var(--accent-primary));
+  border-radius: 2px;
+  opacity: 0.85;
+  animation: mb-wave 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes mb-wave {
+  0% { transform: scaleY(0.35); transform-origin: bottom; }
+  100% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* Hairline Fact Strip */
+.masod-fact-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(17, 24, 39, 0.1);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  text-align: left;
+}
+
+.masod-fact-item {
+  padding: 28px 24px;
+  border-right: 1px solid rgba(17, 24, 39, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.masod-fact-item:last-child {
+  border-right: none;
+}
+
+.masod-fact-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.masod-fact-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ─── 2. STICKY SCROLL #1: SPLIT NARRATIVE & WORKSPACE ─── */
+.masod-sticky-ops {
+  background: var(--bg-primary);
+  padding: 120px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.masod-ops-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.masod-ops-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.masod-ops-chapter {
+  min-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 0;
+  opacity: 0.22;
+  transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+  cursor: pointer;
+}
+
+.masod-ops-chapter.is-active {
+  opacity: 1;
+}
+
+.masod-chapter-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+  margin-bottom: 16px;
+}
+
+.masod-chapter-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.masod-chapter-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 440px;
+}
+
+/* Sticky Dark MASOD Workspace */
+.masod-ops-stage-wrap {
+  position: sticky;
+  top: calc(var(--nav-height) + 48px);
+  height: calc(100vh - var(--nav-height) - 96px);
+  max-height: 620px;
+  display: flex;
+  align-items: center;
+}
+
+.masod-workspace {
+  width: 100%;
+  background: #070d19;
+  border-radius: 22px;
+  border: 1px solid rgba(18, 212, 201, 0.22);
+  box-shadow: 0 32px 80px -20px rgba(15, 23, 42, 0.35);
+  overflow: hidden;
+  color: #f8fafc;
+}
+
+.mw-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #0b1324;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mw-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.mw-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.mw-version {
+  font-size: 0.64rem;
+  color: var(--accent-primary);
+  border: 1px solid rgba(18, 212, 201, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.mw-step-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.mw-step-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+}
+
+.mw-step-pill.active {
+  color: #070d19;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.mw-body {
+  padding: 28px;
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mw-panel {
+  animation: mw-fade-in 0.35s var(--ease-spring);
+}
+
+@keyframes mw-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mw-panel-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+  margin-bottom: 18px;
+}
+
+/* State 01: Multimateria */
+.mw-matter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mw-matter-tab {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 100px;
+  color: rgba(248, 250, 252, 0.65);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.mw-matter-tab:hover {
+  color: #ffffff;
+  border-color: rgba(18, 212, 201, 0.45);
+}
+
+.mw-matter-tab.active {
+  color: #070d19;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.mw-meta-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.mw-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mw-meta-row:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mw-meta-k {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: rgba(248, 250, 252, 0.45);
+  flex-shrink: 0;
+}
+
+.mw-meta-v {
+  font-size: 0.88rem;
+  color: #f8fafc;
+  text-align: right;
+}
+
+.mw-meta-v.mono {
+  font-family: var(--font-mono);
+}
+
+.mw-meta-v.highlight {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.mw-meta-v.ok {
+  color: #34d399;
+}
+
+/* State 02: Intercalado */
+.mw-timeline-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mw-tl-block {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mw-tl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.mw-tl-badge {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+
+.mw-tl-badge.paused {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.mw-tl-badge.urgent {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.mw-tl-badge.ok {
+  color: #12D4C9;
+  background: rgba(18, 212, 201, 0.14);
+}
+
+.mw-tl-bar {
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.mw-tl-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent-primary);
+  transition: width 0.35s ease;
+}
+
+.mw-tl-block.paused .mw-tl-bar span {
+  background: #f59e0b;
+}
+
+.mw-tl-block.urgent .mw-tl-bar span {
+  background: #38bdf8;
+}
+
+.mw-transport {
+  display: flex;
+  gap: 10px;
+}
+
+.mw-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
+}
+
+.mw-ctrl-btn.rec {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.mw-ctrl-btn.active {
+  color: var(--accent-primary);
+  border-color: rgba(18, 212, 201, 0.5);
+}
+
+/* State 03: Doble Evidencia */
+.mw-combo-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+}
+
+.mw-combo-main,
+.mw-combo-sub {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #020617;
+}
+
+.mw-combo-main {
+  min-height: 290px;
+}
+
+.mw-combo-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+.mw-combo-main img,
+.mw-combo-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84);
+}
+
+.mw-combo-cap {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(7, 13, 25, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mw-combo-cap.accent {
+  color: var(--accent-primary);
+  border-color: rgba(18, 212, 201, 0.4);
+}
+
+/* State 04: Blindaje y Vista Portable */
+.mw-security-stage {
+  position: relative;
+  height: 245px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 16px;
+}
+
+.mw-security-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.68);
+}
+
+.mw-security-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(7, 13, 25, 0.55), rgba(7, 13, 25, 0.25));
+}
+
+.mw-seal-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+.mw-seal-org {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.mw-seal-user {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(18, 212, 201, 0.7);
+}
+
+.mw-security-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #34d399;
+  background: rgba(7, 13, 25, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 5px 11px;
+  border-radius: 100px;
+}
+
+.mw-portable-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mw-portable-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mw-portable-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.mw-portable-info strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.mw-portable-info span {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(248, 250, 252, 0.58);
+}
+
+.mw-portable-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #070d19;
+  background: var(--accent-primary);
+  padding: 6px 11px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+
+/* ─── 3. OPEN WEB & HARDWARE-AGNOSTIC MANIFESTO ─── */
+.masod-architecture {
+  padding: 140px 0;
+  background: var(--bg-void);
+}
+
+.masod-arch-head {
+  margin-bottom: 72px;
+}
+
+.masod-arch-title {
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+  max-width: 860px;
+}
+
+.masod-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.masod-arch-col {
+  position: relative;
+  padding-top: 28px;
+  border-top: 1px solid rgba(17, 24, 39, 0.12);
+}
+
+.masod-arch-col::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--accent-primary);
+}
+
+.masod-arch-col h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.masod-arch-col p {
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* ─── 4. STICKY SCROLL #2: STACKED FULL-BLEED COURTROOM DECK ─── */
+.masod-sticky-deck {
+  padding: 110px 0 130px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.masod-deck-intro {
+  margin-bottom: 64px;
+}
+
+.masod-deck-headline {
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+}
+
+.masod-deck-headline .accent {
+  color: var(--text-accent);
+}
+
+.masod-deck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.masod-deck-card {
+  position: sticky;
+  top: calc(var(--nav-height) + 20px + var(--card-index, 0) * 18px);
+  height: clamp(380px, 68vh, 580px);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 0 28px 70px -20px rgba(15, 23, 42, 0.25);
+  background: #070d19;
+}
+
+.masod-deck-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.masod-deck-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 20, 0.88) 0%,
+    rgba(6, 11, 20, 0.24) 55%,
+    transparent 100%
+  );
+}
+
+.masod-deck-caption {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  bottom: 40px;
+  max-width: 680px;
+  color: #ffffff;
+}
+
+.masod-deck-idx {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+}
+
+.masod-deck-caption h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.masod-deck-caption p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(248, 250, 252, 0.84);
+}
+
+/* ─── 5. INSTITUTIONAL FOOTPRINT — TYPOGRAPHIC LEDGER ─── */
+.masod-footprint {
+  padding: 140px 0;
+  background: var(--bg-void);
+}
+
+.masod-footprint-head {
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+
+.masod-footprint-title {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.masod-footprint-copy {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.masod-jurisdictions {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(17, 24, 39, 0.1);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  padding: 28px 0;
+  gap: 16px 40px;
+  margin-bottom: 40px;
+}
+
+.masod-jurisdictions span {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.masod-commitments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+}
+
+.masod-commitment {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mc-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+/* ─── 6. MINIMALIST CLOSING CTA ─── */
+.masod-cta {
+  position: relative;
+  padding: 130px 0;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  overflow: clip;
+}
+
+.masod-cta-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 680px;
+  height: 360px;
+  background: radial-gradient(ellipse at center, rgba(18, 212, 201, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.masod-cta-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.masod-cta-logo {
+  height: 48px;
+  width: auto;
+  margin: 0 auto 28px;
+  mix-blend-mode: multiply;
+}
+
+.masod-cta-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+  max-width: 760px;
+  margin: 0 auto 20px;
+}
+
+.masod-cta-desc {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin: 0 auto 38px;
+  line-height: 1.65;
+}
+
+.masod-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .masod-fact-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .masod-fact-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .masod-fact-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  }
+
+  .masod-ops-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .masod-ops-chapter {
+    min-height: auto;
+    opacity: 1;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  }
+
+  .masod-ops-stage-wrap {
+    position: relative;
+    top: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .masod-arch-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .masod-hero {
+    padding: calc(var(--nav-height) + 44px) 0 72px;
+  }
+
+  .masod-browser-bar {
+    padding: 10px 14px;
+  }
+
+  .mb-url {
+    display: none;
+  }
+
+  .mb-watermark,
+  .mb-pip-strip {
+    display: none;
+  }
+
+  .mb-spectrum {
+    width: 110px;
+    height: 24px;
+  }
+
+  .masod-fact-strip,
+  .masod-arch-grid,
+  .mw-combo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .masod-fact-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+    padding: 20px 8px;
+  }
+
+  .masod-fact-item:last-child {
+    border-bottom: none;
+  }
+
+  .masod-sticky-ops,
+  .masod-architecture,
+  .masod-sticky-deck,
+  .masod-footprint,
+  .masod-cta {
+    padding: 76px 0;
+  }
+
+  .mw-body {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .mw-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .mw-meta-v {
+    text-align: left;
+  }
+
+  .mw-portable-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masod-deck-card {
+    position: relative;
+    top: 0 !important;
+    height: 360px;
+  }
+
+  .masod-deck-caption {
+    left: 22px;
+    right: 22px;
+    bottom: 24px;
+  }
+}

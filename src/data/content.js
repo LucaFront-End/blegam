@@ -26,6 +26,7 @@ export const nav = {
     { label: 'Servicios', path: '/servicios' },
     { label: 'Control de Accesos', path: '/control-de-accesos' },
     { label: 'Salas de Oralidad', path: '/salas-de-oralidad', highlight: true },
+    { label: 'MASOD®', path: '/masod' },
     { label: 'Proyectos', path: '/proyectos' },
     { label: 'Contacto', path: '/contacto' },
   ],

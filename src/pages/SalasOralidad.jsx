@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { brand, audienceProcess, salaTypes, benefits } from '../data/content';
+import { brand } from '../data/content';
 import SalaConfigurator from '../components/SalaConfigurator/SalaConfigurator';
 import VoiceWaveform from '../components/VoiceWaveform/VoiceWaveform';
 import MasodHud from '../components/MasodHud/MasodHud';
@@ -12,6 +12,44 @@ import OperationalBenefits from '../components/OperationalBenefits/OperationalBe
 import BrochureModal from '../components/BrochureModal/BrochureModal';
 import { useLanding } from '../context/LandingContext';
 import './SalasOralidad.css';
+
+const blueprintNodes = [
+  {
+    id: 'video',
+    step: '01',
+    tag: 'CÁMARAS & VISIÓN',
+    label: 'Video PTZ',
+    desc: 'Cámaras 4K con seguimiento activo automático de oradores en techo y esquinas.',
+  },
+  {
+    id: 'audio',
+    step: '02',
+    tag: 'PROCESAMIENTO DSP',
+    label: 'Audio DSP',
+    desc: 'Microfonía de alta fidelidad en estrados con cancelación de eco acústico en tiempo real.',
+  },
+  {
+    id: 'redes',
+    step: '03',
+    tag: 'INFRAESTRUCTURA',
+    label: 'Redes Seguras',
+    desc: 'Cableado estructurado Cat6A blindado bajo piso técnico para cero interferencias.',
+  },
+  {
+    id: 'storage',
+    step: '04',
+    tag: 'RESGUARDO LOCAL',
+    label: 'Storage NAS',
+    desc: 'Grabación y respaldo automatizado en servidor NAS redundante con cifrado AES-256.',
+  },
+  {
+    id: 'software',
+    step: '05',
+    tag: 'NÚCLEO DIGITAL',
+    label: 'MASOD® Core',
+    desc: 'Software de gestión y pantallas interactivas táctiles en el estrado del juez.',
+  },
+];
 
 export default function SalasOralidad({ landing: propLanding }) {
   const [activeBlueprint, setActiveBlueprint] = useState(null);
@@ -45,44 +83,6 @@ export default function SalasOralidad({ landing: propLanding }) {
     displaySubtitle = landing.excerpt || displaySubtitle;
   }
   
-  const blueprintNodes = [
-    { 
-      id: 'video', 
-      step: '01',
-      tag: 'CÁMARAS & VISIÓN',
-      label: 'Video PTZ', 
-      desc: 'Cámaras 4K con seguimiento activo automático de oradores en techo y esquinas.' 
-    },
-    { 
-      id: 'audio', 
-      step: '02',
-      tag: 'PROCESAMIENTO DSP',
-      label: 'Audio DSP', 
-      desc: 'Microfonía de alta fidelidad en estrados con cancelación de eco acústico en tiempo real.' 
-    },
-    { 
-      id: 'redes', 
-      step: '03',
-      tag: 'INFRAESTRUCTURA',
-      label: 'Redes Seguras', 
-      desc: 'Cableado estructurado Cat6A blindado bajo piso técnico para cero interferencias.' 
-    },
-    { 
-      id: 'storage', 
-      step: '04',
-      tag: 'RESGUARDO LOCAL',
-      label: 'Storage NAS', 
-      desc: 'Grabación y respaldo automatizado en servidor NAS redundante con cifrado AES-256.' 
-    },
-    { 
-      id: 'software', 
-      step: '05',
-      tag: 'NÚCLEO DIGITAL',
-      label: 'MASOD® Core', 
-      desc: 'Software de gestión y pantallas interactivas táctiles en el estrado del juez.' 
-    },
-  ];
-
   const blueprintItemsRef = useRef([]);
 
   // Auto-activate 3D layer when cards reach their stacked sticky positions on mobile
@@ -123,9 +123,7 @@ export default function SalasOralidad({ landing: propLanding }) {
   const solRef = useScrollReveal();
   const configRef = useScrollReveal();
   const masodRef = useScrollReveal();
-  const processRef = useScrollReveal();
   const typesRef = useScrollReveal();
-  const benefitsRef = useScrollReveal();
   const ctaRef = useScrollReveal();
 
   return (
@@ -644,6 +642,9 @@ export default function SalasOralidad({ landing: propLanding }) {
                   </li>
                 ))}
               </ul>
+              <Link to="/masod" className="btn btn-primary">
+                Explorar MASOD® 3.0 →
+              </Link>
             </div>
             <div className="split-visual masod-split-visual">
               <MasodHud />

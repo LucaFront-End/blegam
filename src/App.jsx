@@ -9,6 +9,7 @@ import Servicios from './pages/Servicios';
 import Proyectos from './pages/Proyectos';
 import Contact from './pages/Contact';
 import SalasOralidad from './pages/SalasOralidad';
+import Masod from './pages/Masod';
 import Privacy from './pages/Privacy';
 import QualityPolicy from './pages/QualityPolicy';
 import Zones from './pages/Zones';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/servicios" element={<Servicios />} />
           <Route path="/control-de-accesos" element={<ControlAccesos />} />
           <Route path="/salas-de-oralidad" element={<SalasOralidad />} />
+          <Route path="/masod" element={<Masod />} />
           <Route path="/proyectos" element={<Proyectos />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/aviso-de-privacidad" element={<Privacy />} />

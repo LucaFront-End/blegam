@@ -6,7 +6,6 @@ import {
   MessageSquare, 
   Mail, 
   MapPin, 
-  ShieldCheck, 
   Sparkles, 
   Send,
   CheckCircle2
@@ -24,45 +23,60 @@ export default function Contact() {
 
   const [activeLanding, setActiveLanding] = useState(null);
 
-  const [form, setForm] = useState({ name:'', email:'', company:'', phone:'', service:'', message:'' });
+  const getInitialDefaults = () => {
+    const origen = queryOrigen || queryType;
+    if (origen === 'salas') {
+      return {
+        service: 'Justicia Digital / Salas de Oralidad',
+        message: 'Hola, me interesa una cotización para proyecto de Salas de Juicios Orales.',
+      };
+    }
+    if (origen === 'masod') {
+      return {
+        service: 'Justicia Digital / Salas de Oralidad',
+        message: 'Hola, me interesa agendar una demostración en vivo del software MASOD® 3.0 para Salas de Juicios Orales.',
+      };
+    }
+    if (origen === 'control-accesos' || origen === 'accesos') {
+      return {
+        service: 'Seguridad Integral / Control de Accesos',
+        message: 'Hola, me interesa una cotización para sistema de Control de Accesos.',
+      };
+    }
+    if (origen === 'servicios') {
+      return {
+        service: 'Ingeniería y Software',
+        message: 'Hola, me interesa una consulta sobre servicios de ingeniería e infraestructura IT.',
+      };
+    }
+    return { service: '', message: '' };
+  };
+
+  const initialDefaults = getInitialDefaults();
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    service: initialDefaults.service,
+    message: initialDefaults.message,
+  });
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    const origen = queryOrigen || queryType;
-    let initialService = '';
-    let initialMessage = '';
-
-    if (origen === 'salas') {
-      initialService = 'Justicia Digital / Salas de Oralidad';
-      initialMessage = 'Hola, me interesa una cotización para proyecto de Salas de Juicios Orales.';
-    } else if (origen === 'control-accesos' || origen === 'accesos') {
-      initialService = 'Seguridad Integral / Control de Accesos';
-      initialMessage = 'Hola, me interesa una cotización para sistema de Control de Accesos.';
-    } else if (origen === 'servicios') {
-      initialService = 'Ingeniería y Software';
-      initialMessage = 'Hola, me interesa una consulta sobre servicios de ingeniería e infraestructura IT.';
-    }
-
-    if (queryCiudad) {
-      fetchAllLandings().then(list => {
-        const found = list.find(l => l.ciudad === queryCiudad && (l.type === queryType || l.type === queryOrigen));
-        if (found) {
-          setActiveLanding(found);
-          setForm(prev => ({
-            ...prev,
-            service: found.type === 'salas' ? 'Justicia Digital / Salas de Oralidad' : 'Seguridad Integral / Control de Accesos',
-            message: `Hola, me interesa una cotización para la zona de ${found.ciudad}, ${found.estado}.`
-          }));
-        }
-      });
-    } else if (initialService) {
-      setForm(prev => ({
-        ...prev,
-        service: initialService,
-        message: prev.message || initialMessage
-      }));
-    }
+    if (!queryCiudad) return;
+    fetchAllLandings().then(list => {
+      const found = list.find(l => l.ciudad === queryCiudad && (l.type === queryType || l.type === queryOrigen));
+      if (found) {
+        setActiveLanding(found);
+        setForm(prev => ({
+          ...prev,
+          service: found.type === 'salas' ? 'Justicia Digital / Salas de Oralidad' : 'Seguridad Integral / Control de Accesos',
+          message: `Hola, me interesa una cotización para la zona de ${found.ciudad}, ${found.estado}.`
+        }));
+      }
+    });
   }, [queryCiudad, queryType, queryOrigen]);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -126,6 +140,8 @@ export default function Contact() {
             ? `${activeLanding.seoTitle} | Contacto` 
             : currentOrigen === 'salas'
             ? 'Contacto | Cotizar Salas de Juicios Orales | Blegam Corp'
+            : currentOrigen === 'masod'
+            ? 'Demo MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp'
             : currentOrigen === 'control-accesos' || currentOrigen === 'accesos'
             ? 'Contacto | Cotizar Control de Accesos | Blegam Corp'
             : 'Contacto Blegam Corp | Cotiza tu Proyecto de IT'}
@@ -148,6 +164,8 @@ export default function Contact() {
               ? `Zona ${activeLanding.ciudad}` 
               : currentOrigen === 'salas'
               ? 'Justicia Digital & Salas de Oralidad'
+              : currentOrigen === 'masod'
+              ? 'Software MASOD® 3.0'
               : currentOrigen === 'control-accesos' || currentOrigen === 'accesos'
               ? 'Control de Accesos & Seguridad'
               : 'Atención Ejecutiva & Soporte Directo'}
@@ -160,6 +178,8 @@ export default function Contact() {
               ? `Implementación a medida y soporte en la zona de ${activeLanding.ciudad}, ${activeLanding.estado}.` 
               : currentOrigen === 'salas'
               ? "Cotización e ingeniería especializada para Salas de Juicios Orales y recintos judiciales en todo México."
+              : currentOrigen === 'masod'
+              ? "Solicita una demostración en vivo o prueba piloto de MASOD® 3.0 para tu tribunal o centro de litigación."
               : currentOrigen === 'control-accesos' || currentOrigen === 'accesos'
               ? "Diseño e implementación de sistemas de control de acceso, torniquetes, biometría y automatización."
               : "Nuestro equipo de consultores e ingenieros analizará tus requerimientos para presentarte una propuesta a medida."}
