@@ -139,6 +139,17 @@
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 600px) {
@@ -151,5 +162,10 @@
     flex-direction: column;
     gap: 12px;
     text-align: center;
+  }
+
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

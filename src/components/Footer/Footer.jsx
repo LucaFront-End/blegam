@@ -121,6 +121,8 @@ export default function Footer() {
             <span>|</span>
             <Link to="/aviso-de-privacidad">Aviso de Privacidad</Link>
             <span>|</span>
+            <Link to="/politica-de-calidad">Política de Calidad</Link>
+            <span>|</span>
             <span>Sitio diseñado por Grupo DDMX</span>
           </div>
         </div>

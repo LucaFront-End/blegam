@@ -14,8 +14,8 @@ export const brand = {
     whatsapp: '55 1739 0097',
     whatsappLink: 'https://wa.link/nf8gq3',
     email: 'info@blegam.com.mx',
-    address: 'Alonso Cano 8, Alfonso XIII, Álvaro Obregón, 01460, CDMX',
-    mapLink: 'https://maps.app.goo.gl/gsawBQHFqk9GAPy2A',
+    address: 'Xochicalco 556, Colonia Vértiz Narvarte, Alcaldía Benito Juárez, C.P. 03600, Ciudad de México, CDMX',
+    mapLink: 'https://www.google.com/maps/search/?api=1&query=Xochicalco+556%2C+Colonia+V%C3%A9rtiz+Narvarte%2C+Alcald%C3%ADa+Benito+Ju%C3%A1rez%2C+03600+Ciudad+de+M%C3%A9xico%2C+CDMX',
   },
 };
 

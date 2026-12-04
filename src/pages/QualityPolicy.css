@@ -1,0 +1,223 @@
+/* ═══════════════════════════════════════════════════
+   Política de Calidad — Executive Document Page
+   ═══════════════════════════════════════════════════ */
+
+.page-quality-policy {
+  background: var(--bg-void);
+  padding-bottom: 80px;
+}
+
+/* ─── HERO HEADER ─── */
+.qp-hero {
+  position: relative;
+  padding: 120px 0 60px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.qp-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.qp-hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(18, 212, 201, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+}
+
+.qp-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.qp-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--text-primary);
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+
+.qp-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.qp-meta {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+/* ─── CONTENT SECTION ─── */
+.qp-content-section {
+  padding: 60px 0;
+}
+
+.qp-document {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 52px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.qp-doc-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.qp-doc-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.qp-doc-header h2 {
+  font-size: 1.65rem;
+  color: var(--text-primary);
+}
+
+/* ─── RICH CONTENT TYPOGRAPHY ─── */
+.qp-rich-body,
+.qp-html-body {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.qp-heading {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  margin: 28px 0 16px;
+}
+
+.qp-paragraph {
+  margin-bottom: 18px;
+}
+
+.qp-paragraph strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.qp-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 18px;
+  margin-bottom: 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+}
+
+.qp-bullet-item .qp-paragraph {
+  margin-bottom: 0;
+}
+
+.qp-bullet-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+.qp-list {
+  padding-left: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qp-divider {
+  border: none;
+  border-top: 1.5px solid var(--text-primary);
+  opacity: 0.28;
+  max-width: 280px;
+  margin: 6px auto 10px;
+}
+
+.qp-quote {
+  padding: 16px 22px;
+  border-left: 4px solid var(--accent-primary);
+  background: rgba(18, 212, 201, 0.05);
+  border-radius: var(--radius-sm);
+  margin: 20px 0;
+}
+
+.qp-link {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+
+.qp-html-body p {
+  margin-bottom: 14px;
+}
+
+/* ─── LOADING / ERROR STATES ─── */
+.qp-state-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 32px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.qp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(18, 212, 201, 0.18);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: qp-spin 0.8s linear infinite;
+}
+
+@keyframes qp-spin {
+  to { transform: rotate(360deg); }
+}
+
+.qp-error-icon {
+  color: var(--accent-orange);
+}
+
+.qp-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .qp-document {
+    padding: 32px 22px;
+  }
+
+  .qp-bullet-item {
+    padding: 12px 14px;
+  }
+}

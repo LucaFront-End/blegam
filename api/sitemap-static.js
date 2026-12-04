@@ -11,6 +11,7 @@ const STATIC_PAGES = [
   { loc: '/proyectos',          priority: '0.8', changefreq: 'weekly' },
   { loc: '/contacto',           priority: '0.8', changefreq: 'monthly' },
   { loc: '/aviso-de-privacidad', priority: '0.5', changefreq: 'monthly' },
+  { loc: '/politica-de-calidad', priority: '0.5', changefreq: 'monthly' },
   { loc: '/zonas',              priority: '0.7', changefreq: 'weekly' },
 ];
 

@@ -10,10 +10,12 @@ import Proyectos from './pages/Proyectos';
 import Contact from './pages/Contact';
 import SalasOralidad from './pages/SalasOralidad';
 import Privacy from './pages/Privacy';
+import QualityPolicy from './pages/QualityPolicy';
 import Zones from './pages/Zones';
 import LandingPage from './pages/LandingPage';
 import ControlAccesos from './pages/ControlAccesos';
 import FloatingActions from './components/FloatingActions/FloatingActions';
+import OfficeNoticePopup from './components/OfficeNoticePopup/OfficeNoticePopup';
 import { LandingProvider } from './context/LandingContext';
 import './styles/index.css';
 
@@ -47,9 +49,11 @@ export default function App() {
           <Route path="/proyectos" element={<Proyectos />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="/aviso-de-privacidad" element={<Privacy />} />
+          <Route path="/politica-de-calidad" element={<QualityPolicy />} />
           <Route path="/zonas" element={<Zones />} />
           <Route path="/ciudades/:slug" element={<LandingPage />} />
         </Routes>
+        <OfficeNoticePopup />
         <FloatingActions />
         <Footer />
       </BrowserRouter>
