@@ -13,6 +13,8 @@ import {
   MonitorPlay,
   Fingerprint,
 } from 'lucide-react';
+import { useLanding } from '../context/LandingContext';
+import DynamicLandingFaq from '../components/DynamicLandingFaq/DynamicLandingFaq';
 import './Masod.css';
 
 const MATTERS = [
@@ -289,7 +291,9 @@ const WHATSAPP_MASOD_URL = `https://api.whatsapp.com/send?phone=525541692770&tex
   'Hola, quisiera solicitar una demo del software MASOD® 3.0 para Salas de Juicios Orales.'
 )}`;
 
-export default function Masod() {
+export default function Masod({ landing: propLanding }) {
+  const contextLanding = useLanding();
+  const landing = propLanding || contextLanding;
   const [activeChapter, setActiveChapter] = useState(0);
   const [selectedMatter, setSelectedMatter] = useState(MATTERS[0].id);
   const [heroProgress, setHeroProgress] = useState(0);
@@ -299,6 +303,7 @@ export default function Masod() {
   const [activeJurisdiction, setActiveJurisdiction] = useState(JURISDICTIONS[0].id);
 
   const heroStageRef = useRef(null);
+  const opsStepsRef = useRef(null);
   const chapterRefs = useRef([]);
 
   // Auto-cycle architecture topology pillars unless hovered/paused
@@ -342,34 +347,87 @@ export default function Masod() {
     };
   }, []);
 
-  // Sticky Scroll #1: track active narrative chapter via IntersectionObserver
+  // Sticky Scroll #1: deterministic rAF scroll + resize tracking (desktop & overlapping mobile)
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-chapter-idx'));
-            if (!Number.isNaN(idx)) {
-              setActiveChapter(idx);
-            }
+    let rafId = null;
+
+    const updateChapter = () => {
+      rafId = null;
+      const items = chapterRefs.current;
+      if (!items.length) return;
+
+      if (window.innerWidth <= 1024) {
+        const navH = window.innerWidth <= 768 ? 64 : 72;
+        const baseStickyTop = navH + 278;
+        let nextIdx = 0;
+        items.forEach((el, idx) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const stickyCeiling = baseStickyTop + idx * 8;
+          if (rect.top <= stickyCeiling + 44) {
+            nextIdx = idx;
           }
         });
-      },
-      {
-        rootMargin: '-38% 0px -38% 0px',
-        threshold: 0.05,
+        setActiveChapter((prev) => (prev === nextIdx ? prev : nextIdx));
+      } else {
+        const targetY = window.innerHeight * 0.48;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        items.forEach((el, idx) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const center = (rect.top + rect.bottom) / 2;
+          const dist = Math.abs(center - targetY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+        setActiveChapter((prev) => (prev === bestIdx ? prev : bestIdx));
       }
-    );
+    };
 
-    chapterRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateChapter);
+      }
+    };
 
-    return () => observer.disconnect();
+    rafId = window.requestAnimationFrame(updateChapter);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const scrollToChapter = (idx) => {
     setActiveChapter(idx);
+    if (window.innerWidth <= 1024) {
+      const stepsEl = opsStepsRef.current;
+      const el = chapterRefs.current[idx];
+      if (!stepsEl || !el) return;
+      const navH = window.innerWidth <= 768 ? 64 : 72;
+      const stickyCeiling = navH + 278 + idx * 8;
+      const rect = el.getBoundingClientRect();
+      if (rect.top > stickyCeiling + 4) {
+        window.scrollTo({
+          top: window.scrollY + (rect.top - stickyCeiling),
+          behavior: 'smooth',
+        });
+      } else {
+        const stepsTop = stepsEl.getBoundingClientRect().top + window.scrollY;
+        const cardStride = (el.offsetHeight || 150) + 150;
+        window.scrollTo({
+          top: Math.max(0, stepsTop - stickyCeiling + idx * cardStride),
+          behavior: 'smooth',
+        });
+      }
+      return;
+    }
     const el = chapterRefs.current[idx];
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -380,15 +438,78 @@ export default function Masod() {
   const rotateX = (1 - heroProgress) * 10;
   const stageScale = 0.94 + heroProgress * 0.06;
 
+  const zona = landing?.zonaClean || landing?.ciudad || landing?.estado || '';
+  const frase = landing?.fraseClean || 'Software para salas de juicios orales';
+  const ctaWhatsappUrl = landing ? landing.whatsappUrl : WHATSAPP_MASOD_URL;
+
+  let displayEyebrow = 'MASOD® 3.0 · REGISTRO IMPI · DESDE 2010';
+  let displayTitle = (
+    <>
+      El sistema operativo del
+      <br />
+      <span className="accent-gradient">juicio oral en México.</span>
+    </>
+  );
+  let displaySubtitle =
+    'Plataforma 100% web que graba, sincroniza y resguarda cada audiencia en tiempo real. Sin instalar nada. En cualquier sala.';
+
+  if (landing) {
+    const stateSuffix =
+      landing.estado && landing.estado.toLowerCase() !== zona.toLowerCase()
+        ? `, ${landing.estado.toUpperCase()}`
+        : '';
+    displayEyebrow = `COBERTURA: ${zona.toUpperCase()}${stateSuffix} · MASOD® 3.0`;
+    const rawHeadline = landing.titulo || `${frase} en ${zona}`;
+    const parts = rawHeadline.split(/\s+en\s+/i);
+    if (parts.length > 1) {
+      displayTitle = (
+        <>
+          {parts[0]}{' '}
+          <span className="accent-gradient">en {parts.slice(1).join(' en ')}</span>
+        </>
+      );
+    } else {
+      displayTitle = rawHeadline;
+    }
+    displaySubtitle = landing.excerpt || landing.seoDescription || displaySubtitle;
+  }
+
+  const masodFaqs = landing
+    ? [
+        {
+          question: `¿Qué soluciones ofrece BLEGAM relacionadas con ${frase} en ${zona}?`,
+          answer: `En BLEGAM Corp ofrecemos soluciones tecnológicas especializadas en ${frase} en ${zona} mediante MASOD®, nuestro Módulo de Administración de Salas Orales Digitales. Nuestra plataforma integra herramientas de grabación de audiencias, monitoreo en tiempo real, videoconferencias y presentación de evidencias digitales, adaptándose a las necesidades de cada institución.`,
+        },
+        {
+          question: `¿Qué beneficios ofrece MASOD® para proyectos relacionados con ${frase} en ${zona}?`,
+          answer: `Nuestra solución MASOD® permite optimizar la administración de salas judiciales, centralizar la información, gestionar grabaciones digitales y aprovechar la infraestructura tecnológica existente. Con BLEGAM Corp, los proyectos relacionados con ${frase} en ${zona} pueden beneficiarse de una plataforma web, escalable y compatible con diferentes tecnologías.`,
+        },
+        {
+          question: `¿BLEGAM ofrece implementación, capacitación y soporte técnico para proyectos relacionados con ${frase} en ${zona}?`,
+          answer: `Sí, en BLEGAM Corp ofrecemos servicios de implementación, integración tecnológica, capacitación y mantenimiento preventivo y correctivo de MASOD®. Brindamos atención especializada para proyectos relacionados con ${frase} en ${zona}, considerando los requerimientos técnicos y operativos de cada institución.`,
+        },
+        {
+          question: `¿Las soluciones de BLEGAM relacionadas con ${frase} en ${zona} se adaptan a diferentes tipos de salas judiciales?`,
+          answer: `Sí, MASOD® es una plataforma multimateria diseñada para salas de juicios orales penales, laborales, civiles, mercantiles y familiares, así como para universidades y centros de capacitación. Nuestras soluciones relacionadas con ${frase} en ${zona} permiten aprovechar la infraestructura existente e integrar diferentes equipos de audio, video y telecomunicaciones.`,
+        },
+        {
+          question: `¿Cómo solicitar una cotización relacionada con ${frase} en ${zona}?`,
+          answer: `Para solicitar una cotización relacionada con ${frase} en ${zona}, puedes contactar directamente al equipo de especialistas de BLEGAM Corp. Analizaremos las necesidades de tu institución, la infraestructura disponible y los requerimientos tecnológicos de tu proyecto para ofrecerte una propuesta personalizada. También puedes solicitar una demostración de nuestro software MASOD® 3.0.`,
+        },
+      ]
+    : [];
+
   return (
     <main className="page-masod">
-      <Helmet>
-        <title>MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp</title>
-        <meta
-          name="description"
-          content="MASOD® 3.0 es la plataforma 100% web desarrollada por Blegam Corp para gestión, grabación multicámara, indexación y resguardo de Salas de Juicios Orales en México."
-        />
-      </Helmet>
+      {!landing && (
+        <Helmet>
+          <title>MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp</title>
+          <meta
+            name="description"
+            content="MASOD® 3.0 es la plataforma 100% web desarrollada por Blegam Corp para gestión, grabación multicámara, indexación y resguardo de Salas de Juicios Orales en México."
+          />
+        </Helmet>
+      )}
 
       {/* ─── 1. SCULPTURAL HERO + SCROLL-LINKED PERSPECTIVE STAGE ─── */}
       <section className="masod-hero">
@@ -398,23 +519,22 @@ export default function Masod() {
         <div className="container masod-hero-inner">
           <div className="masod-eyebrow">
             <span className="masod-pulse-dot" />
-            <span>MASOD® 3.0 · REGISTRO IMPI · DESDE 2010</span>
+            <span>{displayEyebrow}</span>
           </div>
 
-          <h1 className="masod-hero-title">
-            El sistema operativo del
-            <br />
-            <span className="accent-gradient">juicio oral en México.</span>
-          </h1>
+          <h1 className="masod-hero-title">{displayTitle}</h1>
 
-          <p className="masod-hero-subtitle">
-            Plataforma 100% web que graba, sincroniza y resguarda cada audiencia en tiempo real. Sin instalar nada. En cualquier sala.
-          </p>
+          <p className="masod-hero-subtitle">{displaySubtitle}</p>
 
           <div className="masod-hero-actions">
-            <Link to="/contacto?origen=masod" className="btn btn-primary">
+            <a
+              href={ctaWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
               Solicitar Demo en Vivo <ArrowRight size={16} />
-            </Link>
+            </a>
             <a href="#operacion" className="btn btn-outline">
               Explorar MASOD 3.0
             </a>
@@ -514,7 +634,7 @@ export default function Masod() {
       <section className="masod-sticky-ops" id="operacion">
         <div className="container masod-ops-grid">
           {/* Left: Scrolling Editorial Chapters */}
-          <div className="masod-ops-steps">
+          <div className="masod-ops-steps" ref={opsStepsRef}>
             {OPS_CHAPTERS.map((chap, idx) => {
               const isActive = activeChapter === idx;
               return (
@@ -524,6 +644,7 @@ export default function Masod() {
                   ref={(el) => {
                     chapterRefs.current[idx] = el;
                   }}
+                  style={{ '--chap-idx': idx, zIndex: 10 + idx }}
                   className={`masod-ops-chapter ${isActive ? 'is-active' : ''}`}
                   onClick={() => scrollToChapter(idx)}
                 >
@@ -1089,29 +1210,66 @@ export default function Masod() {
         </div>
       </section>
 
+      {/* ─── DYNAMIC FAQ ACCORDION (when rendered on /ciudades/:slug) ─── */}
+      {landing && (
+        <DynamicLandingFaq
+          frase={frase}
+          zona={zona}
+          parrafoSeo={landing.parrafoSeo}
+          items={masodFaqs}
+        />
+      )}
+
       {/* ─── 6. MINIMALIST CLOSING CTA ─── */}
       <section className="masod-cta">
         <div className="masod-cta-glow" aria-hidden="true" />
         <div className="container masod-cta-inner">
-          <img src="/logos/masod.png" alt="MASOD®" className="masod-cta-logo" />
+          <div className="masod-cta-logo-wrap">
+            <img src="/logos/masod.png" alt="MASOD®" className="masod-cta-logo" />
+          </div>
           <h2 className="masod-cta-title">
-            Pon a prueba <span className="accent-gradient">MASOD® 3.0</span> en tu tribunal.
+            {landing ? (
+              <>
+                ¿Buscas soluciones relacionadas con{' '}
+                <span className="accent-gradient">
+                  {frase} en {zona}
+                </span>
+                ?
+              </>
+            ) : (
+              <>
+                Pon a prueba <span className="accent-gradient">MASOD® 3.0</span> en tu tribunal.
+              </>
+            )}
           </h2>
           <p className="masod-cta-desc">
-            Solicita una demostración en vivo o agenda una prueba piloto con nuestro equipo de ingeniería.
+            {landing
+              ? `En BLEGAM Corp somos especialistas en soluciones tecnológicas para la justicia digital. Si buscas información sobre ${frase} en ${zona}, conoce MASOD® 3.0 y solicita una propuesta personalizada para las necesidades de tu institución.`
+              : 'Solicita una demostración en vivo o agenda una prueba piloto con nuestro equipo de ingeniería.'}
           </p>
           <div className="masod-cta-actions">
-            <Link to="/contacto?origen=masod" className="btn btn-primary">
-              Solicitar Demo en Vivo <ArrowRight size={16} />
-            </Link>
             <a
-              href={WHATSAPP_MASOD_URL}
+              href={ctaWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline"
+              className="btn btn-primary"
             >
-              Hablar con un Especialista
+              Solicitar Demo en Vivo <ArrowRight size={16} />
             </a>
+            {landing ? (
+              <a
+                href={ctaWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                Solicitar Propuesta por WhatsApp
+              </a>
+            ) : (
+              <Link to="/salas-de-oralidad" className="btn btn-outline">
+                Ver Salas de Oralidad
+              </Link>
+            )}
           </div>
         </div>
       </section>

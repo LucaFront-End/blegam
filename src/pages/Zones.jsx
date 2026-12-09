@@ -20,11 +20,14 @@ export default function Zones() {
     load();
   }, []);
 
-  // Filter landings based on search term (city or state)
+  // Filter landings based on search term (city, state, title, or phrase)
+  const q = search.toLowerCase();
   const filtered = landings.filter(
     (l) =>
-      (l.ciudad || '').toLowerCase().includes(search.toLowerCase()) ||
-      (l.estado || '').toLowerCase().includes(search.toLowerCase())
+      (l.ciudad || '').toLowerCase().includes(q) ||
+      (l.estado || '').toLowerCase().includes(q) ||
+      (l.titulo || '').toLowerCase().includes(q) ||
+      (l.frase || '').toLowerCase().includes(q)
   );
 
   // Group filtered landings by State
@@ -115,7 +118,13 @@ export default function Zones() {
                           </div>
                           <div>
                             <span className={`zone-type-badge ${zone.type}`}>
-                              {zone.type === 'salas' ? 'Juicios Orales' : 'Infraestructura IT'}
+                              {zone.type === 'salas'
+                                ? 'Juicios Orales'
+                                : zone.type === 'masod'
+                                ? 'Software MASOD®'
+                                : zone.type === 'accesos'
+                                ? 'Control de Accesos'
+                                : 'Infraestructura IT'}
                             </span>
                             <h3 className="zone-city-title">{zone.ciudad}</h3>
                             <span className="zone-state-subtitle">{zone.estado}</span>

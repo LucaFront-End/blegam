@@ -6,6 +6,7 @@ import { useSetLanding } from '../context/LandingContext';
 import Home from './Home';
 import SalasOralidad from './SalasOralidad';
 import ControlAccesos from './ControlAccesos';
+import Masod from './Masod';
 
 export default function LandingPage() {
   const { slug } = useParams();
@@ -87,7 +88,9 @@ export default function LandingPage() {
       </Helmet>
       
       {/* Renders the appropriate layout which will dynamically consume the active landing context */}
-      {landing.type === 'salas' ? (
+      {landing.type === 'masod' ? (
+        <Masod landing={landing} />
+      ) : landing.type === 'salas' ? (
         <SalasOralidad landing={landing} />
       ) : landing.type === 'accesos' ? (
         <ControlAccesos landing={landing} />

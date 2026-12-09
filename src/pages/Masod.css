@@ -363,7 +363,7 @@
 }
 
 .masod-ops-chapter {
-  min-height: 68vh;
+  min-height: 58vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -405,9 +405,9 @@
 /* Sticky Dark MASOD Workspace */
 .masod-ops-stage-wrap {
   position: sticky;
-  top: calc(var(--nav-height) + 48px);
-  height: calc(100vh - var(--nav-height) - 96px);
-  max-height: 620px;
+  top: calc(var(--nav-height) + 28px);
+  height: calc(100vh - var(--nav-height) - 56px);
+  max-height: 540px;
   display: flex;
   align-items: center;
 }
@@ -480,8 +480,8 @@
 }
 
 .mw-body {
-  padding: 28px;
-  min-height: 410px;
+  padding: 22px 24px;
+  min-height: 360px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1152,7 +1152,7 @@
 .masod-hw-track {
   display: flex;
   align-items: center;
-  gap: 64px;
+  gap: 48px;
   width: max-content;
   animation: masod-marquee 26s linear infinite;
 }
@@ -1170,22 +1170,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
+  width: 204px;
+  height: 86px;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
 .masod-hw-logo img {
-  height: 44px;
-  width: auto;
+  width: 204px;
+  height: 204px;
+  max-width: none;
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: grayscale(100%) contrast(1.1);
-  opacity: 0.56;
+  filter: grayscale(100%) contrast(1.18) brightness(1.06);
+  opacity: 0.82;
   transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .masod-hw-logo:hover img {
-  filter: grayscale(0%) contrast(1);
+  filter: grayscale(0%) contrast(1.04) brightness(1.03);
   opacity: 1;
   transform: scale(1.06);
 }
@@ -1562,10 +1565,21 @@
   z-index: 1;
 }
 
+.masod-cta-logo-wrap {
+  width: 240px;
+  height: 68px;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .masod-cta-logo {
-  height: 48px;
-  width: auto;
-  margin: 0 auto 28px;
+  width: 240px;
+  height: 240px;
+  max-width: none;
+  object-fit: contain;
   mix-blend-mode: multiply;
 }
 
@@ -1609,23 +1623,263 @@
     border-bottom: 1px solid rgba(17, 24, 39, 0.1);
   }
 
+  .masod-sticky-ops {
+    padding: 48px 0 72px;
+  }
+
   .masod-ops-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  /* Pin visual support at the top so visual + text card fit in one viewport */
+  .masod-ops-stage-wrap {
+    order: 1;
+    position: sticky;
+    top: calc(var(--nav-height) + 6px);
+    z-index: 30;
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .masod-workspace {
+    border-radius: 16px;
+    box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.45);
+  }
+
+  .mw-topbar {
+    padding: 9px 14px;
+  }
+
+  .mw-brand {
+    font-size: 0.74rem;
+    gap: 7px;
+  }
+
+  .mw-step-pill {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  .mw-body {
+    padding: 12px 14px;
+    height: 224px;
+    min-height: 224px;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .mw-panel-eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  /* Compact Panel 0 (Multimateria) */
+  .mw-matter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .mw-matter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mw-matter-tab {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .mw-meta-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    gap: 10px;
+  }
+
+  .mw-meta-k {
+    font-size: 0.58rem;
+  }
+
+  .mw-meta-v {
+    font-size: 0.74rem;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 62%;
+  }
+
+  /* Compact Panel 1 (Intercalado) */
+  .mw-timeline-track {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .mw-tl-block {
+    padding: 7px 10px;
+    border-radius: 8px;
+  }
+
+  .mw-tl-top {
+    font-size: 0.72rem;
+    margin-bottom: 5px;
+  }
+
+  .mw-tl-badge {
+    font-size: 0.54rem;
+    padding: 2px 6px;
+  }
+
+  .mw-transport {
+    gap: 6px;
+  }
+
+  .mw-ctrl-btn {
+    padding: 5px 10px;
+    font-size: 0.66rem;
+  }
+
+  /* Compact Panel 2 (Doble Evidencia) */
+  .mw-combo-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8px;
+    height: 174px;
+  }
+
+  .mw-combo-main {
+    min-height: 0;
+    height: 174px;
+  }
+
+  .mw-combo-side {
+    height: 174px;
+    gap: 8px;
+  }
+
+  .mw-combo-sub {
+    min-height: 0;
+    height: 83px;
+  }
+
+  .mw-combo-cap {
+    font-size: 0.52rem;
+    padding: 3px 6px;
+    left: 6px;
+    bottom: 6px;
+  }
+
+  /* Compact Panel 3 (Blindaje & Vista Portable) */
+  .mw-security-stage {
+    height: 118px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+  }
+
+  .mw-seal-org {
+    font-size: 0.55rem;
+  }
+
+  .mw-seal-user {
+    font-size: 0.52rem;
+  }
+
+  .mw-security-badge {
+    font-size: 0.56rem;
+    padding: 3px 8px;
+    top: 8px;
+    left: 8px;
+  }
+
+  .mw-portable-bar {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 10px;
+    gap: 8px;
+    border-radius: 9px;
+  }
+
+  .mw-portable-info {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .mw-portable-info strong {
+    font-size: 0.72rem;
+  }
+
+  .mw-portable-info span {
+    font-size: 0.61rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mw-portable-pill {
+    font-size: 0.55rem;
+    padding: 4px 8px;
+  }
+
+  /* Overlapping / Stacking Sticky Text Chapters beneath pinned visual */
+  .masod-ops-steps {
+    order: 2;
+    width: 100%;
+    padding-top: 6px;
+    padding-bottom: 40px;
   }
 
   .masod-ops-chapter {
-    min-height: auto;
+    position: sticky;
+    top: calc(var(--nav-height) + 278px + (var(--chap-idx, 0) * 8px));
+    min-height: 0;
+    background: #ffffff;
+    border: 1px solid rgba(17, 24, 39, 0.09);
+    border-top: 2px solid rgba(18, 212, 201, 0.35);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 150px;
     opacity: 1;
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+    box-shadow:
+      0 -8px 24px rgba(15, 23, 42, 0.06),
+      0 10px 24px rgba(15, 23, 42, 0.06);
   }
 
-  .masod-ops-stage-wrap {
-    position: relative;
-    top: 0;
-    height: auto;
-    max-height: none;
+  .masod-ops-chapter.is-active {
+    border-color: rgba(18, 212, 201, 0.65);
+    border-top-color: var(--accent-primary);
+    box-shadow:
+      0 -8px 24px rgba(15, 23, 42, 0.07),
+      0 12px 30px rgba(18, 212, 201, 0.14);
+  }
+
+  .masod-ops-chapter:last-child {
+    margin-bottom: 20px;
+  }
+
+  .masod-chapter-index {
+    font-size: 0.65rem;
+    margin-bottom: 6px;
+  }
+
+  .masod-chapter-title {
+    font-size: 1.24rem;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+
+  .masod-chapter-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    max-width: none;
   }
 
   .masod-arch-head {
@@ -1678,8 +1932,7 @@
   }
 
   .masod-fact-strip,
-  .masod-arch-grid,
-  .mw-combo-grid {
+  .masod-arch-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1688,11 +1941,17 @@
   }
 
   .masod-hw-track {
-    gap: 40px;
+    gap: 28px;
+  }
+
+  .masod-hw-logo {
+    width: 156px;
+    height: 68px;
   }
 
   .masod-hw-logo img {
-    height: 36px;
+    width: 156px;
+    height: 156px;
   }
 
   .ml-tag {
@@ -1709,32 +1968,11 @@
     border-bottom: none;
   }
 
-  .masod-sticky-ops,
   .masod-architecture,
   .masod-sticky-deck,
   .masod-footprint,
   .masod-cta {
     padding: 76px 0;
-  }
-
-  .mw-body {
-    padding: 20px;
-    min-height: auto;
-  }
-
-  .mw-meta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .mw-meta-v {
-    text-align: left;
-  }
-
-  .mw-portable-bar {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .masod-deck-card {

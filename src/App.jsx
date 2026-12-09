@@ -54,6 +54,8 @@ export default function App() {
           <Route path="/politica-de-calidad" element={<QualityPolicy />} />
           <Route path="/zonas" element={<Zones />} />
           <Route path="/ciudades/:slug" element={<LandingPage />} />
+          <Route path="/masod/:slug" element={<LandingPage />} />
+          <Route path="/control-de-accesos/:slug" element={<LandingPage />} />
         </Routes>
         <OfficeNoticePopup />
         <FloatingActions />

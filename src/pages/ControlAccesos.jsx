@@ -1,39 +1,10 @@
-import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  GitCommit, 
-  CreditCard, 
-  Fingerprint, 
-  Building2, 
-  Briefcase, 
-  Landmark, 
-  Building, 
-  GraduationCap, 
-  ArrowLeftRight, 
-  Lock, 
-  UserCheck, 
-  ShieldAlert, 
-  Sliders, 
-  FileText, 
-  Clock, 
-  Maximize, 
-  Cpu, 
-  CheckCircle2, 
-  Award, 
-  Layers, 
-  KeyRound, 
-  Wrench, 
-  Headphones, 
-  ArrowRight, 
-  Shield, 
-  Check, 
-  Zap, 
-  Activity,
+import {
+  CheckCircle2,
+  ArrowRight,
+  Shield,
   ScanFace,
-  ChevronRight,
-  MessageCircle
+  MessageCircle,
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useLanding } from '../context/LandingContext';
@@ -43,14 +14,12 @@ import AccessSolutionsInteractive from '../components/AccessSolutionsInteractive
 import AccessEnvironmentsInteractive from '../components/AccessEnvironmentsInteractive/AccessEnvironmentsInteractive';
 import AccessFlowStickyTimeline from '../components/AccessFlowStickyTimeline/AccessFlowStickyTimeline';
 import AccessBenefitsROICalculator from '../components/AccessBenefitsROICalculator/AccessBenefitsROICalculator';
+import DynamicLandingFaq from '../components/DynamicLandingFaq/DynamicLandingFaq';
 import './ControlAccesos.css';
 
 export default function ControlAccesos({ landing: propLanding }) {
   const contextLanding = useLanding();
   const landing = propLanding || contextLanding;
-
-  const [activeSolution, setActiveSolution] = useState('all');
-  const [activeEnv, setActiveEnv] = useState('edificios');
 
   // Scroll reveal refs
   const heroRef = useScrollReveal();
@@ -67,14 +36,51 @@ export default function ControlAccesos({ landing: propLanding }) {
   const pageSeoTitle = landing ? (landing.seoTitle || landing.titulo || landing.frase) : 'Sistemas de Control de Acceso para Empresas e Instituciones | BLEGAM Corp';
   const pageSeoDesc = landing ? (landing.seoDescription || landing.excerpt) : 'Sistemas integrales de control de acceso: torniquetes, riel, tarjetas RFID y biométricos de huella y rostro. Soluciones para edificios, oficinas, bancos, gobierno y escuelas.';
 
+  const zona = landing?.zonaClean || landing?.ciudad || landing?.estado || '';
+  const frase = landing?.fraseClean || 'Control de Accesos para Empresas';
+  const stateSuffix =
+    landing && landing.estado && landing.estado.toLowerCase() !== zona.toLowerCase()
+      ? `, ${landing.estado}`
+      : '';
+  const heroBadgeText = landing
+    ? `Cobertura: ${zona}${stateSuffix}`
+    : controlAccesosData.hero.badge;
+
+  const accesosFaqs = landing
+    ? [
+        {
+          question: `¿Qué soluciones ofrece BLEGAM relacionadas con ${frase} en ${zona}?`,
+          answer: `En BLEGAM Corp ofrecemos soluciones integrales de seguridad relacionadas con ${frase} en ${zona}. Contamos con sistemas de control de acceso mediante torniquetes, sistemas de riel, tarjetas RFID, lectores de huella digital y reconocimiento facial. Diseñamos soluciones adaptadas a las necesidades de seguridad y operación de cada empresa o institución.`,
+        },
+        {
+          question: `¿Qué beneficios ofrecen las soluciones de BLEGAM relacionadas con ${frase} en ${zona}?`,
+          answer: `Nuestras soluciones relacionadas con ${frase} en ${zona} permiten mejorar la seguridad de las instalaciones, administrar permisos de ingreso, automatizar el registro de entradas y salidas, restringir el acceso a áreas específicas y monitorear los movimientos del personal y visitantes en tiempo real.`,
+        },
+        {
+          question: `¿BLEGAM ofrece servicios de instalación e integración relacionados con ${frase} en ${zona}?`,
+          answer: `Sí. En BLEGAM Corp ofrecemos servicios de instalación, configuración e integración tecnológica para proyectos relacionados con ${frase} en ${zona}. Nuestro equipo analiza la infraestructura existente y los requerimientos de seguridad para implementar soluciones que puedan integrarse con sistemas de videovigilancia CCTV y plataformas de administración de accesos, según las necesidades del proyecto.`,
+        },
+        {
+          question: `¿Qué tipos de empresas e instituciones pueden contratar soluciones relacionadas con ${frase} en ${zona}?`,
+          answer: `Las soluciones de BLEGAM Corp relacionadas con ${frase} en ${zona} pueden adaptarse a oficinas, edificios corporativos, instituciones gubernamentales, bancos, escuelas, universidades, parques industriales y otras instalaciones que requieren administrar y proteger el acceso de empleados, proveedores y visitantes.`,
+        },
+        {
+          question: `¿Cómo solicitar una cotización relacionada con ${frase} en ${zona}?`,
+          answer: `Para solicitar una cotización relacionada con ${frase} en ${zona}, puedes contactar directamente al equipo de especialistas de BLEGAM Corp. Evaluaremos el número de accesos, el flujo de personas, las tecnologías requeridas y las características de tus instalaciones para desarrollar una propuesta personalizada de seguridad y control de accesos.`,
+        },
+      ]
+    : [];
+
   return (
     <main className="page-control-accesos">
-      <Helmet>
-        <title>{pageSeoTitle}</title>
-        <meta name="description" content={pageSeoDesc} />
-        <meta property="og:title" content={pageSeoTitle} />
-        <meta property="og:description" content={pageSeoDesc} />
-      </Helmet>
+      {!landing && (
+        <Helmet>
+          <title>{pageSeoTitle}</title>
+          <meta name="description" content={pageSeoDesc} />
+          <meta property="og:title" content={pageSeoTitle} />
+          <meta property="og:description" content={pageSeoDesc} />
+        </Helmet>
+      )}
 
       {/* ─── 1. HERO ─── */}
       <section className="accesos-hero" ref={heroRef}>
@@ -84,7 +90,7 @@ export default function ControlAccesos({ landing: propLanding }) {
             <div className="hero-text-content">
               <span className="hero-badge">
                 <span className="hero-badge-dot" />
-                {controlAccesosData.hero.badge}
+                {heroBadgeText}
               </span>
               <span className="hero-hook-tag">{controlAccesosData.hero.hook}</span>
               <h1 className="hero-h1-title">
@@ -189,25 +195,50 @@ export default function ControlAccesos({ landing: propLanding }) {
         </div>
       </section>
 
+      {/* ─── DYNAMIC FAQ ACCORDION (when rendered on /ciudades/:slug) ─── */}
+      {landing && (
+        <DynamicLandingFaq
+          frase={frase}
+          zona={zona}
+          parrafoSeo={landing.parrafoSeo}
+          items={accesosFaqs}
+        />
+      )}
+
       {/* ─── 7. CTA FINAL Y CIERRE ─── */}
       <section className="accesos-cta-section" ref={ctaRef} id="contacto">
         <div className="container reveal">
           <div className="cta-banner-box text-center">
             <span className="badge badge-accent mb-3">Cotización & Levantamiento en Sitio</span>
             <h2 className="cta-banner-title">
-              Controla tus accesos. <span className="accent-gradient">Fortalece tu seguridad.</span>
+              {landing ? (
+                <>
+                  ¿Buscas soluciones relacionadas con{' '}
+                  <span className="accent-gradient">
+                    {frase} en {zona}
+                  </span>
+                  ?
+                </>
+              ) : (
+                <>
+                  Controla tus accesos. <span className="accent-gradient">Fortalece tu seguridad.</span>
+                </>
+              )}
             </h2>
             <p className="cta-banner-desc">
-              Protege tu infraestructura con la tecnología e ingeniería llave en mano de BLEGAM. Asesoría y levantamiento inicial sin costo en todo México.
+              {landing
+                ? `Protege tus instalaciones con BLEGAM Corp. Somos especialistas en soluciones tecnológicas de seguridad y control de accesos para empresas e instituciones. Solicita asesoría especializada y una cotización personalizada relacionada con ${frase} en ${zona}.`
+                : 'Protege tu infraestructura con la tecnología e ingeniería llave en mano de BLEGAM. Asesoría y levantamiento inicial sin costo en todo México.'}
             </p>
 
             <div className="cta-banner-actions">
               <a href={primaryCtaUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
-                Solicitar Cotización y Levantamiento <ArrowRight size={20} className="ml-1" />
+                {landing ? 'Solicitar cotización' : 'Solicitar Cotización y Levantamiento'}{' '}
+                <ArrowRight size={20} className="ml-1" />
               </a>
               <a href={primaryCtaUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-lg flex items-center justify-center">
                 <MessageCircle size={20} className="mr-2 text-emerald-400" />
-                Asesoría Inmediata por WhatsApp
+                {landing ? 'Contactar a un especialista' : 'Asesoría Inmediata por WhatsApp'}
               </a>
             </div>
           </div>

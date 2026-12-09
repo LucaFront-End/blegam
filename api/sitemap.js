@@ -21,12 +21,16 @@ export default function handler(req, res) {
     <lastmod>${today}</lastmod>
   </sitemap>
   <sitemap>
+    <loc>${SITE_URL}/sitemap-masod.xml</loc>
+    <lastmod>${today}</lastmod>
+  </sitemap>
+  <sitemap>
     <loc>${SITE_URL}/sitemap-accesos.xml</loc>
     <lastmod>${today}</lastmod>
   </sitemap>
 </sitemapindex>`;
 
   res.setHeader('Content-Type', 'application/xml');
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate');
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
   res.status(200).send(xml);
 }
