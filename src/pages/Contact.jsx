@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { useSearchParams } from 'react-router-dom';
 import { 
   Phone, 
@@ -134,25 +134,25 @@ export default function Contact() {
 
   return (
     <main className="page-contact">
-      <Helmet>
-        <title>
-          {activeLanding 
-            ? `${activeLanding.seoTitle} | Contacto` 
+      <SeoHead
+        title={
+          activeLanding
+            ? `${activeLanding.seoTitle} | Contacto`
             : currentOrigen === 'salas'
             ? 'Contacto | Cotizar Salas de Juicios Orales | Blegam Corp'
             : currentOrigen === 'masod'
             ? 'Demo MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp'
             : currentOrigen === 'control-accesos' || currentOrigen === 'accesos'
             ? 'Contacto | Cotizar Control de Accesos | Blegam Corp'
-            : 'Contacto Blegam Corp | Cotiza tu Proyecto de IT'}
-        </title>
-        <meta 
-          name="description" 
-          content={activeLanding 
-            ? activeLanding.seoDescription 
-            : 'Solicita una cotización con Blegam Corp para instalación de Salas de Juicios Orales, infraestructura tecnológica e implementación de IT para empresas.'} 
-        />
-      </Helmet>
+            : 'Contacto Blegam Corp | Cotiza tu Proyecto de IT'
+        }
+        description={
+          activeLanding
+            ? activeLanding.seoDescription
+            : 'Solicita una cotización con Blegam Corp para instalación de Salas de Juicios Orales, infraestructura tecnológica e implementación de IT para empresas.'
+        }
+        canonicalPath="/contacto"
+      />
 
       {/* Hero Header */}
       <section className="contact-hero text-center">

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import {
   Play,
   Pause,
@@ -502,13 +502,11 @@ export default function Masod({ landing: propLanding }) {
   return (
     <main className="page-masod">
       {!landing && (
-        <Helmet>
-          <title>MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp</title>
-          <meta
-            name="description"
-            content="MASOD® 3.0 es la plataforma 100% web desarrollada por Blegam Corp para gestión, grabación multicámara, indexación y resguardo de Salas de Juicios Orales en México."
-          />
-        </Helmet>
+        <SeoHead
+          title="MASOD® 3.0 | Software para Salas de Juicios Orales | Blegam Corp"
+          description="MASOD® 3.0 es la plataforma 100% web desarrollada por Blegam Corp para gestión, grabación multicámara, indexación y resguardo de Salas de Juicios Orales en México."
+          canonicalPath="/masod"
+        />
       )}
 
       {/* ─── 1. SCULPTURAL HERO + SCROLL-LINKED PERSPECTIVE STAGE ─── */}

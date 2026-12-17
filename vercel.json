@@ -7,6 +7,6 @@
     { "source": "/sitemap-masod.xml", "destination": "/api/sitemap-masod" },
     { "source": "/sitemap-accesos.xml", "destination": "/api/sitemap-accesos" },
     { "source": "/sitemap-landings.xml", "destination": "/api/sitemap-ciudades" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/((?!api/|sitemap|robots\\.txt).*)", "destination": "/index.html" }
   ]
 }

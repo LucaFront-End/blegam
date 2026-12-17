@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { fetchLandingBySlug } from '../lib/landingService';
 import { useSetLanding } from '../context/LandingContext';
 import Home from './Home';
@@ -8,20 +8,46 @@ import SalasOralidad from './SalasOralidad';
 import ControlAccesos from './ControlAccesos';
 import Masod from './Masod';
 
+function getPrerenderedLanding(targetSlug) {
+  if (typeof window === 'undefined' || !targetSlug) return null;
+  try {
+    if (window.__BLEGAM_PRERENDER__ && window.__BLEGAM_PRERENDER__.slug === targetSlug) {
+      return window.__BLEGAM_PRERENDER__;
+    }
+    const el = document.getElementById('blegam-prerender-landing');
+    if (el && el.textContent) {
+      const parsed = JSON.parse(el.textContent);
+      if (parsed && parsed.slug === targetSlug) {
+        window.__BLEGAM_PRERENDER__ = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // Ignore malformed prerender payload and fall back to live fetch
+  }
+  return null;
+}
+
 export default function LandingPage() {
   const { slug } = useParams();
-  const [landing, setLanding] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [landing, setLanding] = useState(() => getPrerenderedLanding(slug));
+  const [loading, setLoading] = useState(() => !getPrerenderedLanding(slug));
   const [notFound, setNotFound] = useState(false);
   const [prevSlug, setPrevSlug] = useState(slug);
 
   if (slug !== prevSlug) {
+    const prerendered = getPrerenderedLanding(slug);
     setPrevSlug(slug);
-    setLoading(true);
+    setLanding(prerendered);
+    setLoading(!prerendered);
     setNotFound(false);
   }
 
   useEffect(() => {
+    if (getPrerenderedLanding(slug)) {
+      return undefined;
+    }
+
     let cancelled = false;
 
     async function load() {
@@ -80,13 +106,12 @@ export default function LandingPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{landing.seoTitle}</title>
-        <meta name="description" content={landing.seoDescription} />
-        <meta property="og:title" content={landing.seoTitle} />
-        <meta property="og:description" content={landing.seoDescription} />
-      </Helmet>
-      
+      <SeoHead
+        title={landing.seoTitle}
+        description={landing.seoDescription}
+        canonicalPath={`/ciudades/${encodeURIComponent(landing.slug)}`}
+      />
+
       {/* Renders the appropriate layout which will dynamically consume the active landing context */}
       {landing.type === 'masod' ? (
         <Masod landing={landing} />

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { Award, RefreshCw, AlertCircle } from 'lucide-react';
 import { fetchQualityPolicy } from '../lib/qualityPolicyService';
 import './QualityPolicy.css';
@@ -229,13 +229,11 @@ export default function QualityPolicy() {
 
   return (
     <main className="page-quality-policy">
-      <Helmet>
-        <title>{title} | Blegam Corp</title>
-        <meta
-          name="description"
-          content="Conoce la Política de Calidad de Blegam Corp y nuestro compromiso con la mejora continua y la excelencia en soluciones tecnológicas."
-        />
-      </Helmet>
+      <SeoHead
+        title={`${title} | Blegam Corp`}
+        description="Conoce la Política de Calidad de Blegam Corp y nuestro compromiso con la mejora continua y la excelencia en soluciones tecnológicas."
+        canonicalPath="/politica-de-calidad"
+      />
 
       {/* ─── HERO HEADER ─── */}
       <section className="qp-hero">

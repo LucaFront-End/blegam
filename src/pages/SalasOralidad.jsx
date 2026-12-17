@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { brand } from '../data/content';
 import SalaConfigurator from '../components/SalaConfigurator/SalaConfigurator';
@@ -130,10 +130,11 @@ export default function SalasOralidad({ landing: propLanding }) {
     <main className="page-salas">
       <BrochureModal />
       {!landing && (
-        <Helmet>
-          <title>Instalación de Salas de Juicios Orales con Tecnología Especializada | Blegam Corp</title>
-          <meta name="description" content="Diseñamos e implementamos Salas de Juicios Orales con sistemas de audio, videograbación, videoconferencia, monitoreo y tecnología especializada para instituciones gubernamentales y judiciales." />
-        </Helmet>
+        <SeoHead
+          title="Instalación de Salas de Juicios Orales con Tecnología Especializada | Blegam Corp"
+          description="Diseñamos e implementamos Salas de Juicios Orales con sistemas de audio, videograbación, videoconferencia, monitoreo y tecnología especializada para instituciones gubernamentales y judiciales."
+          canonicalPath="/salas-de-oralidad"
+        />
       )}
       {/* ─── 1. HERO ─── */}
       <section className="salas-hero waveform-hero" ref={heroRef}>

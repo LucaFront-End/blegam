@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { brand } from '../data/content';
 import { Shield, Lock, Eye, CheckCircle, FileText, Smartphone, Mail, Globe } from 'lucide-react';
 import './Privacy.css';
@@ -33,10 +33,11 @@ export default function Privacy() {
 
   return (
     <main className="page-privacy">
-      <Helmet>
-        <title>Aviso de Privacidad Integral | Blegam Corp</title>
-        <meta name="description" content="Consulta el Aviso de Privacidad Integral de Blegam Corp. Conoce cómo recopilamos, utilizamos, protegemos y tratamos tus datos personales de acuerdo con la LFPDPPP." />
-      </Helmet>
+      <SeoHead
+        title="Aviso de Privacidad Integral | Blegam Corp"
+        description="Consulta el Aviso de Privacidad Integral de Blegam Corp. Conoce cómo recopilamos, utilizamos, protegemos y tratamos tus datos personales de acuerdo con la LFPDPPP."
+        canonicalPath="/aviso-de-privacidad"
+      />
 
       {/* ─── HERO HEADER ─── */}
       <section className="privacy-hero">

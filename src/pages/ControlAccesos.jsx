@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import {
   CheckCircle2,
   ArrowRight,
@@ -74,12 +74,11 @@ export default function ControlAccesos({ landing: propLanding }) {
   return (
     <main className="page-control-accesos">
       {!landing && (
-        <Helmet>
-          <title>{pageSeoTitle}</title>
-          <meta name="description" content={pageSeoDesc} />
-          <meta property="og:title" content={pageSeoTitle} />
-          <meta property="og:description" content={pageSeoDesc} />
-        </Helmet>
+        <SeoHead
+          title={pageSeoTitle}
+          description={pageSeoDesc}
+          canonicalPath="/control-de-accesos"
+        />
       )}
 
       {/* ─── 1. HERO ─── */}

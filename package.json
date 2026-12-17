@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/parse_csv.js && vite",
-    "build": "node scripts/parse_csv.js && vite build",
+    "build": "node scripts/parse_csv.js && vite build && node scripts/prerender-seo.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

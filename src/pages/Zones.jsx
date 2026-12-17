@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { MapPin, Search, ArrowRight, MessageSquare } from 'lucide-react';
 import { fetchAllLandings } from '../lib/landingService';
 import './Zones.css';
@@ -45,10 +45,11 @@ export default function Zones() {
 
   return (
     <main className="page-zones">
-      <Helmet>
-        <title>Zonas de Servicio | Blegam Corp</title>
-        <meta name="description" content="Instalación de Salas de Juicios Orales en todo México. Encuentra tu delegación, municipio o estado y cotiza soluciones tecnológicas de oralidad mercantil y penal." />
-      </Helmet>
+      <SeoHead
+        title="Zonas de Servicio | Blegam Corp"
+        description="Instalación de Salas de Juicios Orales en todo México. Encuentra tu delegación, municipio o estado y cotiza soluciones tecnológicas de oralidad mercantil y penal."
+        canonicalPath="/zonas"
+      />
 
       {/* ─── HERO HEADER ─── */}
       <section className="zones-hero">

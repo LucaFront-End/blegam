@@ -168,7 +168,9 @@ function mapLandingItem(item, type) {
       'metaDescripcion',
       'seoDescription',
       'description'
-    ) || excerpt;
+    ) ||
+    excerpt ||
+    `Soluciones integrales de ${fullPhrase} con BLEGAM Corp. Ingeniería, implementación, capacitación y soporte especializado en México.`;
 
   const rawWhatsapp = getField(
     item,

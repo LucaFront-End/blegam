@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SeoHead from '../components/SeoHead/SeoHead';
 import { brand } from '../data/content';
 import { useScrollReveal, useCountUp } from '../hooks/useScrollReveal';
 import MexicoMap from '../components/MexicoMap/MexicoMap';
@@ -12,10 +12,11 @@ export default function Proyectos() {
 
   return (
     <main className="page-proyectos">
-      <Helmet>
-        <title>Proyectos de IT y Salas de Juicios Orales Implementados | Blegam Corp</title>
-        <meta name="description" content="Conoce los proyectos desarrollados por Blegam Corp en integración tecnológica, implementación de IT empresarial e instalación de Salas de Juicios Orales para diversos sectores." />
-      </Helmet>
+      <SeoHead
+        title="Proyectos de IT y Salas de Juicios Orales Implementados | Blegam Corp"
+        description="Conoce los proyectos desarrollados por Blegam Corp en integración tecnológica, implementación de IT empresarial e instalación de Salas de Juicios Orales para diversos sectores."
+        canonicalPath="/proyectos"
+      />
       {/* ─── 1. COMPACT HERO ─── */}
       <section className="proy-hero-compact">
         <div className="proy-hero-bg-grad" />
